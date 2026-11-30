@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reliability-flow-agent项目能力边界测试实验报告</title>
+  <style>
+:root {
+  --ink: #1f2937;
+  --muted: #64748b;
+  --line: #cbd5e1;
+  --accent: #2563eb;
+  --accent-soft: #eff6ff;
+  --head: #0f172a;
+  --zebra: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 40px 24px 64px;
+  color: var(--ink);
+  background: #ffffff;
+  font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+}
+main { max-width: 980px; margin: 0 auto; }
+h1, h2, h3, h4 { color: var(--head); line-height: 1.4; }
+h1 {
+  margin: 0 0 34px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--line);
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: 0.02em;
+}
+h2 {
+  margin: 38px 0 14px;
+  padding-left: 12px;
+  border-left: 5px solid var(--accent);
+  font-size: 21px;
+}
+h3 { margin: 26px 0 10px; font-size: 17px; }
+p { margin: 9px 0; text-align: justify; }
+ul, ol { margin: 10px 0 14px 26px; padding: 0; }
+li { margin: 6px 0; }
+table {
+  width: 100%;
+  margin: 16px 0 24px;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+th, td {
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+th { background: var(--accent-soft); color: var(--head); font-weight: 600; }
+tbody tr:nth-child(even) { background: var(--zebra); }
+strong { color: #111827; }
+@media print {
+  body { padding: 0; font-size: 12pt; }
+  h2 { break-after: avoid; }
+  table { break-inside: avoid; }
+}
+  </style>
+</head>
+<body>
+<main>
+  <h1>reliability-flow-agent项目能力边界测试实验报告</h1>
+  <h2>1. 实验目的</h2>
+  <p>本次实验旨在对 reliability-flow-agent 当前版本的流程建模、可靠性配置校验、仿真执行、实验追溯及评价能力进行边界测试，确认系统在已覆盖条件下的实际表现，并识别影响可靠性评价结果解释和使用的关键问题。</p>
+  <p>本次测试重点包括：</p>
+  <ol>
+    <li>验证流程结构及嵌套子流程的执行能力；</li>
+    <li>验证故障、检测、维修等机制在不同参数条件下的运行表现；</li>
+    <li>验证仿真截止、随机种子复现及不同种子变化情况；</li>
+    <li>对不同设备规模下的运行性能进行测试；</li>
+    <li>识别当前阶段故障抽样、统计口径和结束状态评价方面的能力边界。</li>
+  </ol>
+  <h2>2. 实验环境与测试范围</h2>
+  <table>
+    <thead>
+      <tr><th>项目</th><th>内容</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>项目版本</td><td>0.3.0 / Phase 4B</td></tr>
+      <tr><td>测试分支</td><td>feature/natural-language-input-template</td></tr>
+      <tr><td>测试提交</td><td>369f5cc7456ee80c2f77626cc69c6e21bd19c128</td></tr>
+      <tr><td>操作系统</td><td>Windows</td></tr>
+      <tr><td>Python</td><td>3.10.9</td></tr>
+      <tr><td>Node.js</td><td>24.21</td></tr>
+      <tr><td>npm</td><td>11.19</td></tr>
+    </tbody>
+  </table>
+  <p>本次测试覆盖后端测试、前端测试、只读 API、内存仿真测试、时间单位对照、异常流程校验及不同规模的性能测试。</p>
+  <p>本次未验证真实大语言模型自然语言生成的完整质量、真实浏览器交互及刷新行为、服务异常故障注入、超过 300 台设备或更长仿真时长，以及跨浏览器和跨平台表现。</p>
+  <h2>3. 实验方法</h2>
+  <h3>3.1 自动化测试</h3>
+  <p>执行后端和前端自动化测试，检查现有功能是否满足项目测试用例。</p>
+  <h3>3.2 API 与流程机制测试</h3>
+  <p>通过只读 API 检查健康状态、流程校验、可靠性校验、仿真、实验追溯及 Web 根页面。</p>
+  <p>在内存测试中覆盖嵌套流程、故障与检测维修机制、不同 λ 和 Ft 设置、仿真截止、随机种子复现及变化等场景。</p>
+  <h3>3.3 时间单位对照</h3>
+  <p>对 day/year 配置进行对照运行，检查在相应单位换算条件下，运行层面的摘要是否一致。</p>
+  <p>该测试仅用于验证单位配置和运行结果对照，不代表阶段故障抽样算法符合标准指数故障模型。</p>
+  <h3>3.4 性能测试</h3>
+  <p>在 10、100、300 台设备规模下，以 0.5 年仿真时长进行性能测试，记录运行时间、事件数量和内存使用情况。</p>
+  <h3>3.5 异常流程测试</h3>
+  <p>构造缺少出口、不可达节点、无出口循环、decision 缺少 default、edge 指向未知节点等流程，检查校验器是否能够发现结构问题。</p>
+  <h2>4. 实验结果</h2>
+  <h3>4.1 自动化测试结果</h3>
+  <ul>
+    <li>后端测试：294 passed；</li>
+    <li>前端测试：36 passed。</li>
+  </ul>
+  <p>自动化测试通过，说明现有测试用例覆盖范围内未发现测试失败。但测试通过不等于所有业务语义和可靠性评价口径均正确。</p>
+  <h3>4.2 流程与仿真机制结果</h3>
+  <ul>
+    <li>单层制造流程测试中，20 台设备均完成；</li>
+    <li>嵌套流程测试中，记录到 28 次子流程进入、20 次子流程完成；</li>
+    <li>λ=0 时未发生故障；</li>
+    <li>高 λ 条件下能够观察到故障和维修事件；</li>
+    <li>Ft=0 时故障未触发维修，Ft=1 时可观察到检测和维修链路；</li>
+    <li>仿真截止测试中，设备可能在阶段尚未结束时处于 partial 状态；</li>
+    <li>固定随机种子重复运行，完整模型输出一致；</li>
+    <li>不同随机种子运行，故障数量出现变化。</li>
+  </ul>
+  <p>以上结果表明，系统已具备流程执行、嵌套流程运行、故障检测维修机制执行和随机种子控制等基础能力。</p>
+  <h3>4.3 day/year 对照结果</h3>
+  <p>在测试条件下，day/year 对照运行的摘要结果一致。</p>
+  <p>该结果支持当前测试场景下的单位换算及运行层对照，但不能证明阶段故障抽样算法正确。算法是否符合标准指数模型，仍需单独验证其抽样和暴露时间结算语义。</p>
+  <h3>4.4 性能测试结果</h3>
+  <table>
+    <thead>
+      <tr><th>设备数量</th><th>运行时间</th><th>事件数量</th><th>内存使用</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>10</td><td>0.046 秒</td><td>1,810</td><td>4.45 MB</td></tr>
+      <tr><td>100</td><td>0.436 秒</td><td>18,030</td><td>44.31 MB</td></tr>
+      <tr><td>300</td><td>1.587 秒</td><td>53,030</td><td>131.51 MB</td></tr>
+    </tbody>
+  </table>
+  <p>在本次测试规模内，运行时间和内存使用量随设备数量增长，整体表现近似线性。该结果仅适用于本次测试条件，不能直接外推到更大规模或更长仿真时长。</p>
+  <h3>4.5 异常流程校验结果</h3>
+  <p>校验器能够发现本次构造的缺少出口、不可达节点、无出口循环、decision 缺少 default，以及 edge 指向未知节点等结构问题。</p>
+  <p>这说明当前流程校验具备一定的结构错误识别能力，但仍需结合更多复杂流程和实际建模输入继续验证。</p>
+  <h2>5. 发现的问题及优先级</h2>
+  <table>
+    <thead>
+      <tr><th>优先级</th><th>问题</th><th>影响</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>P0</td><td>阶段故障抽样算法不是标准指数模型</td><td>故障概率不能直接按配置的 λ 解释</td></tr>
+      <tr><td>P0</td><td>阶段故障统计分母混用</td><td>阶段故障频率缺乏明确统计意义</td></tr>
+      <tr><td>P0</td><td>结束可用性存在 unknown</td><td>无法可靠评价仿真结束时的设备状态</td></tr>
+      <tr><td>P1</td><td>年制评价仍显示 device_day 等单位信息</td><td>指标展示单位与仿真单位可能不一致，影响结果理解</td></tr>
+      <tr><td>P1</td><td>可靠性校验未提前检查 λ 单位一致性</td><td>部分配置问题在运行阶段才被拦截</td></tr>
+      <tr><td>P1</td><td>partial、skipped 等阶段结果未在指标中充分区分</td><td>阶段统计口径不够清晰，难以解释统计结果</td></tr>
+      <tr><td>P2</td><td>极端 λ 值缺少明确的配置边界</td><td>校验可能接受极端参数，需进一步确认其业务合理性</td></tr>
+      <tr><td>P2</td><td>自然语言生成、浏览器交互及异常恢复尚未充分验证</td><td>当前测试不能代表完整端到端使用能力</td></tr>
+      <tr><td>P3</td><td>更大规模和更长时长的性能边界尚未测试</td><td>尚不能确定系统在更高负载下的表现</td></tr>
+    </tbody>
+  </table>
+  <h3>5.1 P0 问题分析</h3>
+  <p>阶段故障抽样算法不是标准指数模型。<br>当前阶段故障抽样逻辑不能直接按标准指数分布的单次抽样语义解释。因此，配置中的 λ 尚不能直接被视为标准指数模型下的阶段故障率，相关故障概率和结果解释需要谨慎。</p>
+  <p>阶段故障统计分母混用。<br>当前阶段故障频率统计存在失败样本、阶段访问次数等分母口径混用的问题，且未充分区分完整阶段、部分阶段和跳过阶段。由此得到的阶段故障频率缺乏明确、统一的统计意义。</p>
+  <p>结束可用性存在 unknown。<br>仿真结束时，部分设备因未完成当前流程或未形成可评价状态而被归入 unknown，导致结束可用性可能显示 N/A。当前结果因此无法可靠反映仿真结束时设备的实际状态。</p>
+  <h2>6. 实验结论</h2>
+  <p>本次测试表明，当前版本已具备流程结构校验、嵌套流程执行、故障检测维修机制运行、随机种子控制、实验追溯和一定规模性能测试等基础能力。</p>
+  <p>但目前仍存在三个影响可靠性评价解释的 P0 问题：</p>
+  <ol>
+    <li>阶段故障抽样算法尚不能按标准指数模型解释；</li>
+    <li>阶段故障统计分母口径不统一；</li>
+    <li>结束可用性存在 unknown，无法可靠评价仿真截止时的设备状态。</li>
+  </ol>
+  <p>因此，当前系统适合用于流程机制验证和受控探索性分析；在上述问题解决并完成复测之前，不宜将其现有阶段故障统计和结束可用性结果作为正式装备可靠性论证的唯一依据。</p>
+  <h2>7. 后续工作建议</h2>
+  <ol>
+    <li>优先明确并修正阶段故障抽样语义，建立与 λ 对应的可解释抽样机制；</li>
+    <li>统一阶段故障统计分母，并明确完整、部分和跳过阶段的统计规则；</li>
+    <li>明确仿真结束时设备状态分类和结束可用性计算口径；</li>
+    <li>补充 λ 单位一致性及极端参数校验；</li>
+    <li>在修正后使用固定测试条件重新运行，比较修正前后的结果；</li>
+    <li>后续补充真实自然语言生成、浏览器交互、异常恢复和更大规模性能测试。</li>
+  </ol>
+  <h2>8. 测试边界说明</h2>
+  <p>本次测试未修改业务代码、流程、可靠性参数、配置或既有实验结果。测试前后实验数量均为 47。测试过程中使用的临时脚本已清理；本次仅新增测试报告文件，未提交、推送或创建 PR。</p>
+</main>
+</body>
+</html>

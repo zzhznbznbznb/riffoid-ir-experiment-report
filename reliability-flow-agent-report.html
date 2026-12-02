@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reliability Flow Agent 仿真执行与算法技术报告">
+<title>Reliability Flow Agent 仿真执行与算法技术报告</title>
+<style>
+:root { color-scheme: light; --ink:#202938; --muted:#5c6878; --line:#dce3eb; --accent:#245e91; --paper:#fff; --bg:#f3f6fa; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family: "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif; line-height:1.85; }
+header { background:linear-gradient(135deg,#173b5d,#2d6c9d); color:#fff; padding:3rem 1.25rem 2.5rem; }
+header .inner, main { max-width:920px; margin:0 auto; }
+header h1 { margin:0; font-size:clamp(1.7rem,4vw,2.5rem); line-height:1.4; }
+header p { margin:.6rem 0 0; color:#dceaf5; }
+main { margin:2rem auto; padding:clamp(1.25rem,4vw,3rem); background:var(--paper); border:1px solid var(--line); border-radius:14px; box-shadow:0 8px 28px #172b3b0d; }
+h2 { margin:2.2rem 0 1rem; padding-bottom:.45rem; border-bottom:1px solid var(--line); font-size:1.45rem; }
+h3 { margin:1.5rem 0 .6rem; font-size:1.12rem; color:var(--accent); }
+p { margin:.65rem 0 1rem; }
+.formula { text-align:center; font-family:Georgia,serif; font-size:1.08rem; padding:.6rem; background:#f6f9fc; border-radius:8px; }
+.table-wrap { overflow-x:auto; margin:1rem 0; }
+table { width:100%; border-collapse:collapse; min-width:540px; }
+th,td { padding:.75rem .9rem; border:1px solid var(--line); text-align:left; vertical-align:top; }
+th { background:#edf3f8; }
+footer { max-width:920px; margin:0 auto 2rem; padding:0 1rem; color:var(--muted); font-size:.9rem; }
+@media (max-width:600px) { header { padding:2rem 1rem; } main { margin:1rem; padding:1rem; border-radius:10px; } }
+</style>
+</head>
+<body>
+<header><div class="inner"><h1>Reliability Flow Agent 仿真执行与算法技术报告</h1><p>仿真系统、执行流程、核心算法与结果评价</p></div></header>
+<main>
+<h1>Reliability Flow Agent 仿真执行与算法技术报告</h1>
+<h2>1. 仿真系统概述</h2>
+<p>Reliability Flow Agent 采用基于最小堆事件队列的离散事件仿真方法，对多台设备在复杂任务流程中的运行、故障、检测和维修过程进行模拟。系统支持包含嵌套子流程、分支判断及循环结构的任务流程，并在仿真结束后汇总设备运行状态和可靠性评价结果。</p>
+<p>仿真过程中，系统以设备实体为基本对象，为各设备维护独立的运行状态和随机数生成器。在此基础上，按照事件发生时间依次推进设备在流程节点之间的转换，并执行阶段故障抽样、故障检测和维修等活动。仿真达到设定的结束时间后，系统对尚未完成的阶段任务进行截止结算，形成仿真结果及评价数据。</p>
+<h2>2. 仿真执行流程</h2>
+<p>仿真执行过程主要包括初始化与校验、设备实体创建、事件队列调度，以及仿真截止结算与结果输出四个阶段。</p>
+<h3>2.1 初始化与校验</h3>
+<p>仿真开始时，系统对运行状态进行初始化，并校验流程结构及相关配置。校验内容包括流程拓扑的合法性，以及可靠性参数的时间单位是否与仿真时间单位一致。</p>
+<h3>2.2 设备实体创建</h3>
+<p>系统根据实验配置创建相应数量的设备实体。每台设备均维护独立的随机数生成器，以支持仿真过程的随机抽样和结果复现。设备创建完成后，系统将初始事件加入事件队列。</p>
+<h3>2.3 事件队列调度</h3>
+<p>仿真引擎采用最小堆维护事件队列，并按照事件时间从小到大的顺序依次处理事件。事件处理过程中，系统根据设备当前所处节点执行相应操作，包括节点开始与完成、阶段故障抽样、检测结果处理，以及后续节点事件的调度。</p>
+<p>当事件队列为空，或队列中下一事件的发生时间超出仿真结束时间时，仿真主循环停止。</p>
+<h3>2.4 仿真截止结算与结果输出</h3>
+<p>仿真结束时，系统对仍处于阶段任务中的设备进行截止结算，计算其截至仿真结束时的实际暴露时间，并汇总仿真事件、可靠性样本、检测记录和维修记录。</p>
+<h2>3. 核心仿真算法</h2>
+<h3>3.1 阶段故障抽样算法</h3>
+<p>对于配置了故障率 λ 的阶段任务节点，系统采用步进抽样方式进行故障判断。该算法适用于贮存、值班、运输等阶段任务。</p>
+<p>设阶段持续时间为 (D)，可靠性抽样步长为 (\Delta t)。系统从本次阶段访问的累计运行时间 (t_{\text{elapsed}}=0) 开始，按照设定步长逐步推进。在每个抽样步中，系统计算本步实际暴露时长，并更新累计运行时间。</p>
+<p>随后，系统根据累计运行时间计算阶段可靠度：</p>
+<p>系统生成均匀分布随机数 (U)，并将其与当前可靠度进行比较。当时，设备本步保持正常并继续进行后续抽样；当时，系统判定设备发生故障，记录故障发生时间，并停止本次阶段访问的后续抽样。</p>
+<p>该算法以本次阶段访问的累计运行时间作为故障判断依据，阶段故障判断概率会随着阶段运行时间的增加而变化。</p>
+<h3>3.2 检测节点算法</h3>
+<p>检测节点用于判断设备当前存在的故障是否能够被检出。系统首先读取设备当前的故障状态，再生成均匀分布随机数 (U)，并依据配置的检测率 (F_t) 进行检出判断。</p>
+<p>当设备当前处于故障状态，且随机数满足检出条件时，系统判定故障被检出；否则，系统记录未检出或通过检测等相应结果。检测结果写入设备属性，并供后续判断节点进行流程路由。</p>
+<p>检测节点本身负责故障检出判断，其结果影响设备后续进入维修或继续执行任务流程的路径。</p>
+<h3>3.3 维修与状态恢复</h3>
+<p>当设备故障被检出，并经由流程判断节点进入维修节点后，系统按照维修节点配置的持续时间执行维修过程。维修期间，设备处于不可用状态，并累计相应的不可用时间。</p>
+<p>维修完成后，系统清除设备当前故障标记，使设备恢复正常状态。设备随后按照流程中定义的连接关系返回相应步骤或继续执行后续任务。</p>
+<h2>4. 仿真结果评价算法</h2>
+<p>仿真完成后，系统对设备运行状态和阶段可靠性数据进行汇总评价。主要评价指标包括战备完好率、仿真结束可用性，以及节点级可靠性统计指标。</p>
+<h3>4.1 战备完好率</h3>
+<p>战备完好率根据仿真期间设备可用时间占总设备时间的比例计算，其表达式为：</p>
+<p>该指标反映设备在整个仿真时间范围内的总体可用情况。</p>
+<h3>4.2 仿真结束可用性</h3>
+<p>仿真结束可用性用于描述仿真截止时刻处于可用状态的设备数量占设备总数的比例。该指标关注仿真结束时刻的设备状态，与设备在整个仿真期间的累计可用时间不同。</p>
+<h3>4.3 节点级可靠性统计</h3>
+<p>系统按照流程节点汇总阶段任务的运行情况，包括节点访问次数、实际可靠性抽样次数、故障次数及经验故障频率等指标。</p>
+<p>节点级统计用于分析不同阶段任务中的故障发生情况，为识别故障较为集中的阶段及后续可靠性分析提供数据支持。</p>
+<h2>5. 核心模块及职责</h2>
+<div class='table-wrap'><table><tr><th>模块</th><th>文件路径</th><th>主要职责</th></tr><tr><td>仿真引擎</td><td>app/simulation/engine.py</td><td>负责事件队列调度、阶段故障抽样、检测及维修过程执行</td></tr><tr><td>评价器</td><td>app/evaluation/evaluator.py</td><td>负责战备完好率、仿真结束可用性及节点级可靠性指标统计</td></tr></table></div>
+<h2>6. 总结</h2>
+<p>Reliability Flow Agent 通过离散事件仿真引擎实现设备在复杂任务流程中的运行过程建模，并结合阶段故障抽样、检测判断和维修恢复机制，模拟设备从任务执行到故障处置的动态过程。</p>
+<p>在仿真结果评价方面，系统从设备全程可用时间、仿真结束时刻状态以及阶段任务故障统计等不同角度开展评价，为分析设备运行可靠性和保障过程提供数据基础。</p>
+</main>
+<footer>由原始技术报告整理为适配 GitHub Pages 的 HTML 页面。</footer>
+</body>
+</html>

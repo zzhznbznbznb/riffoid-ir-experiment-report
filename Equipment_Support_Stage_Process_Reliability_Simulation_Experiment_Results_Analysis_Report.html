@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+<title>装备保障阶段流程可靠性仿真实验结果分析报告</title>
+<meta name="author" content="张振豪">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<meta name=Generator content="Microsoft Word 15 (filtered)">
+<style>
+<!--
+ /* Font Definitions */
+ @font-face
+	{font-family:Wingdings;
+	panose-1:5 0 0 0 0 0 0 0 0 0;}
+@font-face
+	{font-family:宋体;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:"\@宋体";
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	font-size:10.5pt;
+	font-family:"Calibri",sans-serif;}
+h1
+	{margin-right:0cm;
+	margin-left:0cm;
+	font-size:24.0pt;
+	font-family:宋体;
+	font-weight:bold;}
+h2
+	{margin-right:0cm;
+	margin-left:0cm;
+	font-size:18.0pt;
+	font-family:宋体;
+	font-weight:bold;}
+h3
+	{margin-right:0cm;
+	margin-left:0cm;
+	font-size:13.5pt;
+	font-family:宋体;
+	font-weight:bold;}
+.MsoChpDefault
+	{font-size:10.0pt;}
+ /* Page Definitions */
+ @page WordSection1
+	{size:595.3pt 841.9pt;
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;
+	layout-grid:15.6pt;}
+div.WordSection1
+	{page:WordSection1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0cm;}
+ul
+	{margin-bottom:0cm;}
+-->
+</style>
+
+
+<style id="html-view-style">
+html {
+  background: #eef1f5;
+}
+body {
+  margin: 0;
+  background: #eef1f5;
+  color: #1f2937;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", Arial, sans-serif;
+  line-height: 1.8;
+}
+.WordSection1 {
+  max-width: 980px;
+  margin: 28px auto;
+  padding: 52px 64px;
+  background: #ffffff;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+}
+h1, h2, h3 {
+  font-family: "Microsoft YaHei", "PingFang SC", "SimSun", serif;
+  color: #17365d;
+  page-break-after: avoid;
+}
+h1 {
+  text-align: center;
+  font-size: 26pt;
+  margin: 0 0 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #17365d;
+}
+h2 {
+  font-size: 17pt;
+  margin: 28px 0 12px;
+  padding-left: 10px;
+  border-left: 5px solid #2f5597;
+}
+h3 {
+  font-size: 13pt;
+  margin: 20px 0 8px;
+  color: #2f5597;
+}
+p.MsoNormal {
+  margin: 0 0 9px;
+  font-size: 11pt;
+  line-height: 1.8;
+  text-align: justify;
+}
+table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  margin: 14px 0 18px;
+  font-size: 10.5pt;
+  page-break-inside: avoid;
+}
+td, th {
+  border: 1px solid #b8c4d4 !important;
+  padding: 7px 9px !important;
+  vertical-align: top;
+}
+th {
+  background: #eaf1fb !important;
+  color: #17365d;
+  font-weight: 600;
+}
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+@media (max-width: 720px) {
+  .WordSection1 {
+    margin: 0;
+    padding: 24px 16px;
+  }
+  h1 {
+    font-size: 20pt;
+  }
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+@media print {
+  html, body {
+    background: #ffffff;
+  }
+  .WordSection1 {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+</style>
+
+</head>
+
+<body lang=ZH-CN style='word-wrap:break-word;text-justify-trim:punctuation'>
+
+<div class=WordSection1 style='layout-grid:15.6pt'>
+
+<h1 align=center style='text-align:center'>装备保障阶段流程可靠性仿真实验结果分析报告</h1>
+
+<h2><span lang=EN-US>1. </span>实验概况</h2>
+
+<h3><span lang=EN-US>1.1 </span>实验目的</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验针对</span><span lang=EN-US>“</span><span
+style='font-family:宋体'>贮存</span><span lang=EN-US>—</span><span
+style='font-family:宋体'>运输</span><span lang=EN-US>—</span><span
+style='font-family:宋体'>装舰</span><span lang=EN-US>—</span><span
+style='font-family:宋体'>值班</span><span lang=EN-US>”</span><span
+style='font-family:宋体'>装备保障阶段流程开展可靠性仿真，分析设备在阶段任务中的故障发生情况、检测与维修过程，以及仿真结束时的设备状态和评价指标。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次分析基于已保存的实验结果、</span><span
+lang=EN-US>Process IR</span><span style='font-family:宋体'>、</span><span
+lang=EN-US>Reliability IR </span><span style='font-family:宋体'>及相关源码进行只读核查，未重新运行仿真，也未修改实验数据、流程配置或可靠性参数。</span></p>
+
+<h3><span lang=EN-US>1.2 </span>实验基本信息</h3>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>项目</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>实验值</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>实验</span><span lang=EN-US
+  style='color:black'> ID</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>exp_4acf75a1dec4</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>流程名称</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>装备保障阶段流程（贮存</span><span lang=EN-US
+  style='color:black'>—</span><span style='font-family:宋体;color:black'>运输</span><span
+  lang=EN-US style='color:black'>—</span><span style='font-family:宋体;
+  color:black'>装舰</span><span lang=EN-US style='color:black'>—</span><span
+  style='font-family:宋体;color:black'>值班）</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Process IR </span><span style='font-family:宋体;color:black'>版本</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>3</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Reliability IR </span><span style='font-family:宋体;
+  color:black'>修订号</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>11</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>设备实体数量</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>100 </span><span style='font-family:宋体;color:black'>台</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>仿真时间范围</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0—100 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>仿真时间单位</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>day</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>可靠性抽样步长</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>随机种子</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2026</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>故障策略</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>require_failure_exit</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>配置的故障抽样方式</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>time_to_failure</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>实际阶段抽样模式</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>stepwise</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验绑定</span><span lang=EN-US>
+Process IR </span><span style='font-family:宋体'>版本</span><span lang=EN-US> 3 </span><span
+style='font-family:宋体'>与</span><span lang=EN-US> Reliability IR </span><span
+style='font-family:宋体'>修订号</span><span lang=EN-US> 11</span><span
+style='font-family:宋体'>。仿真采用离散事件推进方式，节点持续时间决定事件调度时间；</span><span lang=EN-US>1 </span><span
+style='font-family:宋体'>天的可靠性步长仅用于阶段型节点内部的逐日故障抽样，并非全局仿真固定步长。</span></p>
+
+<h2><span lang=EN-US>2. </span>实验参数及来源</h2>
+
+<h3><span lang=EN-US>2.1 </span>仿真控制参数</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次仿真设备数量为</span><span
+lang=EN-US> 100 </span><span style='font-family:宋体'>台，仿真总时长为</span><span
+lang=EN-US> 100 </span><span style='font-family:宋体'>天，时间单位为天，随机种子为</span><span
+lang=EN-US> 2026</span><span style='font-family:宋体'>。可靠性抽样步长为</span><span
+lang=EN-US> 1 </span><span style='font-family:宋体'>天，实际阶段抽样模式为</span><span
+lang=EN-US> stepwise</span><span style='font-family:宋体'>。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>其中，设备数量、仿真时间和随机种子属于仿真控制参数；实际抽样模式及运行语义版本由系统在运行时确定。部分参数与代码默认值一致，但实验存档未记录其是否由用户显式输入，因此不能仅凭保存值判断其来源。</span></p>
+
+<h3><span lang=EN-US>2.2 </span>流程节点持续时间</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验流程参数来自</span><span
+lang=EN-US> Process IR </span><span style='font-family:宋体'>版本</span><span
+lang=EN-US> 3</span><span style='font-family:宋体'>。主要节点持续时间如下：</span></p>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>流程节点</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>持续时间</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>30 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存维修</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>运输</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>运输后测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>运输后维修</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>测试通过后的运输</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>装舰</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>装舰后测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>下舰</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>装舰后维修</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>40 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班维修</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1 </span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>测试节点的持续时间由</span><span
+lang=EN-US> Process IR </span><span style='font-family:宋体'>中的任务持续时间提供。本实验未设置单独的</span><span
+lang=EN-US> Reliability IR </span><span style='font-family:宋体'>测试时间，因此测试任务使用流程节点中配置的</span><span
+lang=EN-US> 2 </span><span style='font-family:宋体'>天。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>这些持续时间可以确认来自</span><span
+lang=EN-US> Process IR </span><span style='font-family:宋体'>版本</span><span
+lang=EN-US> 3</span><span style='font-family:宋体'>，但存档未记录字段级录入来源，无法确定具体是用户手工填写、模板默认值还是其他方式生成。</span></p>
+
+<h3><span lang=EN-US>2.3 </span>可靠性参数</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验在两个阶段节点上配置故障率：</span></p>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>阶段节点</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>绑定任务</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>故障率</span><span lang=EN-US
+  style='color:black'> λ</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>单位</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存子流程</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存任务</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.0015</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>次</span><span lang=EN-US style='color:
+  black'>/</span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班子流程</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班任务</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.0015</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>次</span><span lang=EN-US style='color:
+  black'>/</span><span style='font-family:宋体;color:black'>天</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>四个测试节点的检测率</span><span
+lang=EN-US> Ft </span><span style='font-family:宋体'>均为</span><span lang=EN-US>
+0.9</span><span style='font-family:宋体'>，分别对应贮存测试、运输后测试、装舰后测试和值班测试。</span></p>
+
+<p class=MsoNormal><span lang=EN-US>λ </span><span style='font-family:宋体'>和</span><span
+lang=EN-US> Ft </span><span style='font-family:宋体'>的数值可以确认保存在</span><span
+lang=EN-US> Reliability IR </span><span style='font-family:宋体'>修订号</span><span
+lang=EN-US> 11 </span><span style='font-family:宋体'>中，但存档没有记录每个参数的具体录入人、录入方式或是否来自模板，因此其字段级来源标记为未确定。</span></p>
+
+<h3><span lang=EN-US>2.4 </span>维修参数与规则</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>各维修节点的持续时间均为</span><span
+lang=EN-US> 1 </span><span style='font-family:宋体'>天。维修完成后的返回路径由</span><span
+lang=EN-US> Process IR </span><span style='font-family:宋体'>中的流程边定义：</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span style='font-family:宋体'>贮存维修后返回贮存任务；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span style='font-family:宋体'>运输后维修返回运输后测试；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span style='font-family:宋体'>装舰后维修返回装舰后测试；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span style='font-family:宋体'>值班维修后返回值班任务。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验的维修节点没有显式配置故障状态恢复效果，也没有显式增加维修计数器的效果。该配置对维修闭环及维修统计产生了直接影响，具体问题见第</span><span
+lang=EN-US> 5 </span><span style='font-family:宋体'>节。</span></p>
+
+<h3><span lang=EN-US>2.5 </span>评价目标</h3>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>评价指标</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>目标值</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>本次实际值</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>评价状态</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Overall reliability</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.8</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.48</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>未达到</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Readiness</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.8</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.5773</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>未达到</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>End availability</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>未配置</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.48</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>未配置目标</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次可靠性目标和战备完好度目标均为</span><span
+lang=EN-US> 0.8</span><span style='font-family:宋体'>，结束可用性目标未配置。</span></p>
+
+<h2><span lang=EN-US>3. </span>参数作用及仿真执行情况</h2>
+
+<h3><span lang=EN-US>3.1 </span>流程结构与设备流转</h3>
+
+<p class=MsoNormal><span lang=EN-US>Process IR </span><span style='font-family:
+宋体'>版本</span><span lang=EN-US> 3 </span><span style='font-family:宋体'>中，主流程依次包括贮存子流程、运输、运输后测试、后续运输、装舰、装舰后测试和值班子流程。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>贮存子流程内部包含贮存、测试和故障判断。无故障时返回贮存任务继续循环；发生故障时进入维修，维修后返回贮存任务。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>值班子流程内部包含值班、测试和故障判断。无故障时返回值班任务；发生故障时进入维修，维修后返回值班任务。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>根据本次仿真事件记录，</span><span
+lang=EN-US>100 </span><span style='font-family:宋体'>台设备最终均停留在运输后测试节点，没有设备进入后续运输、装舰或值班阶段。</span></p>
+
+<h3><span lang=EN-US>3.2 </span>阶段故障抽样</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验配置的故障率</span><span
+lang=EN-US> λ </span><span style='font-family:宋体'>仅作用于贮存和</span><span
+lang=EN-US><br>
+</span><span style='font-family:宋体'>值班阶段任务。实际阶段抽样采用</span><span lang=EN-US>
+stepwise </span><span style='font-family:宋体'>模式，按照</span><span lang=EN-US> 1 </span><span
+style='font-family:宋体'>天步长进行故障判断。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>每次阶段访问中，系统根据累计暴露时间计算：</span></p>
+
+<p class=MsoNormal><span
+lang=EN-US style='font-size:10.5pt;font-family:等线'><img width=117 height=21
+src="data:image/gif;base64,R0lGODlhrwAfAHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAIABQCsABgAhQAAAAAAAAAAKwAAVQArKwArVQArgABVqisAACsAKysAVSsrACsrKysrVSsrgCtVgCtVqiuA1FUAAFUAK1UrAFUrK1VVVVWAqlWA1FWq1FWq/4ArAIArK4BVAIBVK4BVgICAqoCq1ICq/4DU1IDU/6pVAKpVK6qAK6qAVaqq/6rUgKrU1KrU/6r/1Kr//9SAK9SAVdSAgNSqVdSqgNSqqtTUgNTUqtTU/9T/1NT///+qVf/UgP/Uqv//qv//1AECAwb/QIBwSCwaj8ikcskc+kyBgqtJrVqv2Kx2S+WFfBsNd0wum8/jkpjam5DQ8Lh8LjRFhjIM0cd5C18DU3SDJQGGgYOJSDoBd0JgEI8bjmCGhmuKXC+WgSWIThuWhgIQOZloPRIBmACQYI6SsIsBBqZylZiMtUieLr1FPRQCfjK0tqdKlaKGB0QlByesraGRRDsI0kclsnFtfn/NvJ2foLtCJcPIZDqd0pXVQ+yCSWDZaDsK8/VJvb/WCOHOpVO35dodNXsmQXJmbsgOClGmeBMiA0EAAg5y+PAgQASUXTwgNhLyMCJFiwECAvB2beCQfuSEMIIFxiUyGQsMPTiWbMOu/208UkyjtAFeiVow9ADQIeBLmKW7mL55BmAGixINSKQSUyKSjDtMnYqRCmCbtYwzLKwwAnPen1XxUmbZtGyZzYRNAWyyx3ZgsZ0AYMjiQwyBAKWvfMhI8OZFs1fT1mxdKUGMDAEZTCVeTALyviF0VTob5xYMIsUIGp4qtGamumuGGow4d2cHYwC2/eCbsltIyGawA8jGfbv3ywjytJEmkkpUgRAEcQMEfTdRbgAyStWLoYIxjwoGcIDQWyvknRcZoOa4nn299woDWoDA1yLMVhpuyy6P+7iDTdh8mcEaADZ4MBJBmwhwgS3opAfFAzZIIEVZoygFRQACrJHggnUEALGhhC7s4EANt5lwGFv7vdXagfHcxgRddVlSnTIBMPAAC9FlMVEZKHyjRFugDHSNasnNkYpqOWJxTUyKACnEkbaY5hZVsHFDBhgNwRBgklyi6As5xTQ0YCzTQHBDHC+k8wSSXbbppT+MGGIOIwqShI0NH+B4y4UK8uTmn6N9md8ScbII6KEEOUkFIPWxieijdCjKBBjNSDWDj5BmCoekS0xWk1KahopGP5wMKuqpmcAYSBAAOw=="></span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>再将随机数与当前可靠度比较，判断设备是否发生故障。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>因此，本实验的阶段故障判断概率随阶段运行时间增加而变化。对于一次完整的</span><span
+lang=EN-US> 30 </span><span style='font-family:宋体'>天贮存访问，其逐步模型下的理论生存概率为：</span></p>
+
+<p class=MsoNormal><span
+lang=EN-US style='font-size:10.5pt;font-family:等线'><img width=179 height=41
+src="data:image/gif;base64,R0lGODlhDQE+AHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAIACgALAS8AhgAAAAAAAAEAAAAAKwEAKwAAVQEAVQAA/wArVQArgAErgABVqgD//ysAACwBACsAKysAVSwBVSsrACsrKysrVSwrVStVgCtVqiuAqiuA1CuA01UAAFUBAFUAK1UrAFUrK1UrVVWAqlWA1FWq1FWq/1Wq/oArAIAsAYArK4BVK4BVgICq1ICq/4DU/4DT/qpVAKtVAKpVAapVK6qAK6qAVaqq/6rU/6r/1Kr//6r+/9SAK9SBK9SAVdSBVdSqVdSrVdSqgNSrgdSqqtSrq9TUqtTU/9T//9P+//+qVf+rVf+qgP+qqv/UgP/Ugf/Uqv/U1P//qv//q///1P///wECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwf/gACCg4SFhoeIgkAfAQEDI4Q+DQEILYmXmJmam5ydnp+goaKjpJkvGEZSLwOWAEisUjIFOKW1tre4ubq7vINIs4IvC4JMDRm9yMnKy8zNiiCtUibDAFAb1M7Z2tvchtaN4OHi4+QBx4JIjRQ2gtbn0tjd8vP0ulIz5fnlCCuGqqwA4AmSdq6ewYMIPeloVHCTNEetBAkxQqwBiWAJKFq7mLCjx48VzXl6mHGQNFT3ALp6BEAHMJAwY8orJrITSYqDfEhoVIkQj0kI2MkcSpQZzYaabhZdyrTe0ZEmApRsSrVqs6c2o071GIsSraJdEXw1SeMCTquJdpj9hJWT0o9O/1ZI4wiAJt2OcecSkoICEtpMTSrk8NTWodazIF/cRfIgYuK7OpA68XB3EBMIYwU9kTGJZaHLmT01iTCYUBBGjvwC+AHUcRIFRzoVTnpYpoyGv0J7vD0ISoeITlLsrEwM814TKFc5rms81OjSg2CgjDHABYAkBFzEKgBdyokSiF6Aezk701uQ6RoKqzsJqcH0vrYusbHxEOhEr5bfd046URIDg8FATRMOaEAIDAYCsIMAjXD3wkuWtQeVVIh19A1dBAVkwgVFWLhBAHStV0h9hux3iA5bFacbJ88hEgQ0AZ1ATRQcxLMDbAc6CGFI7mFyXjYPjROPMDPQVQwJRKgglP8zQYoz5AJFDvKCeyRqSE48APhAwVdNhjOMKiW9woKGX0Yl5CBJMLgOADQm6F08r8UWnY6hledjbR/lppgv4PRYj54hUrkBccytqOWKJgb0QpgDjCkQIS0eIgV12sk40AkJChJnjjk8WKeEWVH4UTHH7CmISzeYkKJBpAJgqqtYVjOofc0RosOWiCQqWn+EDIETgeDBkEBsNII3yI1yCgIDnZ+B6haeyOjUiAUVIiJNSVM6UYNA+QGx3C3SBkAtbdhmoK0rqyphDK2h5XZqZbp2EumlKM1Q3XUEQLIDgAdiuWynO7JX07Oi9iLNAP0sRKghygnig7hG1HewCIkspI//Sv6YgHBLIGrScJYQV/Mbn+Egleg34GCsoijzCvLDTpRE1ANQS8Zo7JwAfzqwYQXzIh5H8Mn0Mzo7hxLZX5tsyqmnzRZtHrS6FIONDiqP2sDUVYPCl2pIIxIYdDgzTYidl/yYy9BEpOC0R2ir7ecnUpRVbdcKrmXIv2JHuHbZUOPS5AQW1LyMxflk/XfgdM+Dd8BkJ2L2LdasKlPkcye+zeI6v21t37dcexYPCyPk+SCgW84N5k1rLinnt1BtSSySe+R6QDLEbroyqI/tLM+219KVIyFU3tHvAwR/++XM6r6346wf7/xSueutesY9P2899MlLP2Hv13ffUfQ8bi+8uvfkG4T3eF81vnn15bdPz4INgq389IU87v79Vi+/Pvf490+P+qurnl38R8CZ7I427GPMtzQxmdAV8IGYACD1VuWuTgRnOBDMoGwOmIlvrGo9EgTAfKqkwRJWrBH8a5rKMiQNDlnpTL2ZlQlnWD8aTGJagksEEDwADn5ECElK8gQJaWhClInDgcG4EtEY8okhEvGJrStAqrbSJXDEw4lQzKIouMUKb3FCXfTTohgvITGNUUwT6SjZGPEXCAA7"></span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>当</span><span lang=EN-US>
+λ=0.0015/day </span><span style='font-family:宋体'>时，结果约为</span><span lang=EN-US>
+0.4978</span><span style='font-family:宋体'>。该值不同于直接使用</span><span
+lang=EN-US style='font-size:10.5pt;font-family:等线;position:relative;top:3.5pt'><img
+width=52 height=21 src="data:image/gif;base64,R0lGODlhTgAfAHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAEABQBNABgAhQAAAAAAAAAAKwAAVQArVQArgABVqisAACsrACsrKysrVStVgCtVqiuAqiuA1FUAAFUrAFUrK1UrVVWAqlWA1FWq1FWq/4ArAIArK4BVK4Cq1ICq/4DU/6pVAKpVK6qAK6qq/6rU1KrU/6r//9SAK9SAVdSqVdSqgNSqqtTUqtT///+qVf/UgP/Uqv//qv//1AECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwb/QIBwSCwaj8SXJ0AYIZ/QqHT6bGleFwt1y+1OO9rpKRIICCpE04HJ8bqfHsfQREli2oBOQ/XqCPArf0oDTlRjeG9EKwFyQlgMjheNRSuEQh0GQiwHjSUEIUhYBCKJRS4PAWGRDFiTRCcSeFiZAKe0ACcQkEVYBSpTWGXCZbd5Bh+qkQG7imUKpLUPjbNEtkUklqWKhGC8F8uhfm3UAK2UqUPW2kObct1DrY9EKL8Am2EdvtHJ5Rf6ACT+IDGBoMyCelB6/ergoAWIftMu7MKy58UHgQACocFWiEhAPB2yJbkgQANAdFHECTER4CCAEq5e3FlZkA2REmtGHWkX7R+ReQ4oF7laR1SINXVENt36WLSp0Qe+lBoBqiVFBkZOnWIhJHWksAQLoGUtunUE0qc+xzo95Ystwn4+S/BT+0ZdyI5CmCpJS/cNz5P8lJQRMOFt3zckUJ49PFbhEKaM1S5K5jjy2gfFIum0TPTEAWZGTCTYwFmbJ1BEggAAOw=="></span><span
+style='font-family:宋体'>得到的单次指数可靠度。</span></p>
+
+<h3><span lang=EN-US>3.3 </span>检测率与流程分支</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>测试节点依据检测率</span><span
+lang=EN-US> Ft </span><span style='font-family:宋体'>对当前故障进行检出判断。若设备存在故障，则以配置的检测率决定是否检出；检测结果会影响后续流程分支。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次实验发现，检测节点运行时写入的字段为</span><span
+lang=EN-US> attributes.test_detected</span><span style='font-family:宋体'>，而流程判断条件读取的是</span><span
+lang=EN-US> attributes.fault_detected</span><span style='font-family:宋体'>。由于判断条件读取的字段未被测试节点写入，运输后测试的正常和故障条件均未命中，设备转而选择默认分支。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>事件记录显示，运输后测试判定节点持续选择默认维修出口，导致所有设备进入</span><span
+lang=EN-US>“</span><span style='font-family:宋体'>运输后测试</span><span lang=EN-US>—</span><span
+style='font-family:宋体'>维修</span><span lang=EN-US>—</span><span
+style='font-family:宋体'>测试</span><span lang=EN-US>”</span><span
+style='font-family:宋体'>的循环，未能继续进入装舰和值班阶段。</span></p>
+
+<h2><span lang=EN-US>4. </span>仿真结果摘要</h2>
+
+<h3><span lang=EN-US>4.1 </span>总体结果</h3>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>指标</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>结果</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>设备总数</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>100</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>曾经故障设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>总故障次数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Overall reliability</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.48</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>Readiness</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.5773</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>End availability</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0.48</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>结束可用设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>48</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>结束不可用设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>当前故障设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修中设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>总可用时间</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>5773 </span><span style='font-family:宋体;color:black'>设备</span><span
+  lang=EN-US style='color:black'>·</span><span style='font-family:宋体;
+  color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>总不可用时间</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>4227 </span><span style='font-family:宋体;color:black'>设备</span><span
+  lang=EN-US style='color:black'>·</span><span style='font-family:宋体;
+  color:black'>天</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>完成设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>未完成设备数</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>100</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span lang=EN-US>Overall reliability=0.48 </span><span
+style='font-family:宋体'>表示仿真期间从未发生故障的设备比例，即</span><span lang=EN-US> 48/100</span><span
+style='font-family:宋体'>。</span></p>
+
+<p class=MsoNormal><span lang=EN-US>End availability=0.48 </span><span
+style='font-family:宋体'>表示仿真结束时刻的状态快照可用率，即</span><span lang=EN-US> 48/100</span><span
+style='font-family:宋体'>。该指标不要求设备到达流程结束节点。</span></p>
+
+<p class=MsoNormal><span lang=EN-US>Readiness=0.5773 </span><span
+style='font-family:宋体'>为时间口径指标，表示设备累计可用时间占总设备时间的比例：</span></p>
+
+<p class=MsoNormal><span
+lang=EN-US style='font-size:10.5pt;font-family:等线'><img width=133 height=41
+src="data:image/gif;base64,R0lGODlhxwA+AHcAMSH+GlNvZnR3YXJlOiBNaWNyb3NvZnQgT2ZmaWNlACH5BAEAAAAALAIACgDEAC0AhQAAAAAAAAAAKwAAVQArKwArVQArgABVqisAACsAVSsrACsrKysrVStVVStVgCtVqiuAqiuA1FUAAFUrAFUrVVWq1FWq/4ArAIBVK4CAVYCqqoCq1IDU/6pVAKpVK6pVVaqAVarUqqrU/6r//9SAK9SqVdSqgNT///+qVf/UgP/Uqv/U1P//qv//1AECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwECAwb/QIBwSCwaj0hUBMlsOp/QqHRKrVqvxdYlwO0uhaiuOPANj7lfgAqj4BIq2Lh8Tq87tee0eSzggM8BfX8GImpbaXaJiouMQ1qIRSQGJ0QdB0OSlEOWQyiCf5eNoqOkU49MJIgpCBaYqqxMYaGltLW1p1Edk0y6mkcdn7bCw4q4T6utSMhHLSYTDIXE0tNxWgxtAQUbvAMj3N6RXQ7R1OXmUB4PlCoTAclFLBKQRPHzRCUIwef7/Eeru5G6oRLYJAzAfgj7xSM4JN4sIw6fLASXsKK5iZH0ZfTjBKPFj7VIMPznC0BEJCcDUlz1EKTLRiQCHFg3QSMJjURucgw3U82E/wHkXgpVpCIDNgHj4Ek4qJTpkBUgjiYdSrWq1aubujDEyjWWvUUxuXTrsLWrxRTtAkBDgmeMHkBk/gBKswbbmyJkR+Q1CxIFAggnVEgoK6StmLdnPu0RozgAIUNxN40lzHefFoCymF34CiBTpVmeN83ytDOzZL2UK5tblcYjEWNGUhFZJkT2ENpHTAvJu1c1wphptOCE7aQXL6eV9PFO7TtOWLiBduJ1V4l6ls1RcBvR7sjZ2kqTKTY/18H6bvOOLlzjou2b+3Bcpp7uPZ48+vLviKSjib6hPCb1NIGPcuEJAd2BCCao4IIMHqgIfslJpwwCyIkknkpOGOTLchfW5/8cgjjVFhkAwkl4hGtCpASRBC2dOBhFHHp4jm7xILdiWTqhEqJSDMUoYzkehWGPhbdRWJKKSrXY2UgIPOTjj9TEpI4KFwBUYmcy0WTTjp2FGFNP7AAFHmodQjkMPvH5cmVRUgVl0lIl0QPnEVC1iVeBRpiQQJlocfHdbGn9qYiefAbqJgB9qnWomUg8WZgHARDmF2CCbTVpYC8WA6mkf2FqaaeVlsnonWQC2gACZV2miW6qgoKEB/l1oo4yE5yaapWrypQeZrqO2sSTLFAgghZlseYfQcammKkREM7WJErCEnthsm8ii0Bry/r6y1haUSRtOMFd8Alw6YV4pRAsxWnxxLc5jXguuYWJa6KvzzHHblb5NdvsebGW6wdJT9zLb3XJ7AuAwdqackFZBut7X3+viavBnAEvfGHD1mHcb8JQCHzwwwWD3AQezF3HsMgf5wsxxxWfnO8nDXP5ZqSirmvxdC9zFPO8LI98c7vhjuuuvEwQG0K2PuM4tNBB89wzWz930uubvM5So7rxCgLwHVG7qmzV/tn4NNRlBTmi2V+di6iRXJe9rJDHggP32FGwUJOJUgaGa7tT7v2LRn4pSc/dsQXQN1N5Uyk23fotIAYBDpSEZgCRGzF55Uh8MC8KDzDhgeNdQC45AmlaTjrlWI8dBAA7"></span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>上述指标分别反映全程是否发生故障、仿真结束时的设备状态和整个仿真期间的时间可用性，不应混用。</span></p>
+
+<h3><span lang=EN-US>4.2 </span>故障与检测统计</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次共有</span><span lang=EN-US> 52
+</span><span style='font-family:宋体'>台设备发生故障，全部故障均发生在贮存阶段。故障时间范围为第</span><span
+lang=EN-US> 6 </span><span style='font-family:宋体'>天至第</span><span lang=EN-US>
+30 </span><span style='font-family:宋体'>天。</span></p>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>测试节点</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>测试次数</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>有故障次数</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>检出数</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>漏检数</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>贮存测试</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>100</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>46</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>6</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>运输后测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2200</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1144</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1042</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>102</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>装舰后测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>值班测试</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>合计</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>2300</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1196</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1088</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>108</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>检测次数表示测试执行次数，不代表唯一设备数。同一设备在运输后测试循环中多次执行测试，因此检测次数可能远大于设备数量。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>装舰后测试和值班测试均未执行，原因是设备未能通过运输后测试分支进入后续阶段。</span></p>
+
+<h3><span lang=EN-US>4.3 </span>维修统计</h3>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>指标</span></p>
+  </td>
+  <td style='border-top:solid black 1.5pt;border-left:none;border-bottom:solid black 1.0pt;
+  border-right:none;background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>结果</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修开始事件数</span></p>
+  </td>
+  <td style='border:none;border-top:solid black 1.0pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>1046</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修完成数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>运行时维修计数器</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>0</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修待处理数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修中设备数</span></p>
+  </td>
+  <td style='background:white;padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span
+  style='font-family:宋体;color:black'>维修重叠警告数</span></p>
+  </td>
+  <td style='border:none;border-bottom:solid black 1.5pt;background:white;
+  padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal align=center style='text-align:center'><span lang=EN-US
+  style='color:black'>52</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>本实验存在两种不同的维修统计口径：</span><span
+lang=EN-US>repair_started </span><span style='font-family:宋体'>表示维修开始动作，累计为</span><span
+lang=EN-US> 1046 </span><span style='font-family:宋体'>次；</span><span lang=EN-US>total_repair_count
+</span><span style='font-family:宋体'>是运行时维修计数器，本次为</span><span lang=EN-US> 0</span><span
+style='font-family:宋体'>。两者含义不同，不能直接等同为维修次数。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>由于维修节点没有显式恢复故障状态或增加维修计数器的效果，设备在维修后仍保持故障状态，并返回测试节点再次检测。由此产生维修开始事件累积、维修完成数为</span><span
+lang=EN-US> 0</span><span style='font-family:宋体'>，以及维修周期重叠警告等现象。</span></p>
+
+<h3><span lang=EN-US>4.4 </span>阶段可靠性统计</h3>
+
+<table class=MsoNormalTable border=0 cellspacing=3 cellpadding=0>
+ <tr>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>阶段</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>λ</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>访问次数</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>抽样次数</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>故障次数</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>经验故障频率</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>平均理论生存概率</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>贮存</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0.0015/day</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>100</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>2413</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>52</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0.52</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0.4978</span></p>
+  </td>
+ </tr>
+ <tr>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>值班</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0.0015/day</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span lang=EN-US>0</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>未计算</span></p>
+  </td>
+  <td style='padding:.75pt .75pt .75pt .75pt'>
+  <p class=MsoNormal><span style='font-family:宋体'>未计算</span></p>
+  </td>
+ </tr>
+</table>
+
+<p class=MsoNormal><span style='font-family:宋体'>贮存阶段的平均理论生存概率约为</span><span
+lang=EN-US> 0.4978</span><span style='font-family:宋体'>，与本次观测故障频率接近。值班阶段没有访问和可靠性暴露，因此相关理论指标无法计算。</span></p>
+
+<h3><span lang=EN-US>4.5 </span>评价目标与警告</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次</span><span lang=EN-US>
+overall reliability </span><span style='font-family:宋体'>实际值为</span><span
+lang=EN-US> 0.48</span><span style='font-family:宋体'>，低于目标</span><span
+lang=EN-US> 0.8</span><span style='font-family:宋体'>；</span><span lang=EN-US>readiness
+</span><span style='font-family:宋体'>实际值为</span><span lang=EN-US> 0.5773</span><span
+style='font-family:宋体'>，低于目标</span><span lang=EN-US> 0.8</span><span
+style='font-family:宋体'>。结束可用性实际值为</span><span lang=EN-US> 0.48</span><span
+style='font-family:宋体'>，但未配置对应目标。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>评价结果共包含</span><span lang=EN-US>
+54 </span><span style='font-family:宋体'>条警告，主要包括：</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>52 </span><span style='font-family:宋体'>条维修周期重叠警告；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>1 </span><span style='font-family:宋体'>条流程结束状态未知警告；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>1 </span><span style='font-family:宋体'>条值班阶段没有有效可靠性暴露的警告。</span></p>
+
+<h2><span lang=EN-US>5. </span>问题分析</h2>
+
+<h3><span lang=EN-US>5.1 </span>检测字段与流程判断字段不一致</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>测试节点将检测结果写入</span><span
+lang=EN-US> attributes.test_detected</span><span style='font-family:宋体'>，而运输后测试的流程判断条件读取</span><span
+lang=EN-US> attributes.fault_detected</span><span style='font-family:宋体'>。由于字段不一致，正常和故障条件均未命中，系统选择默认维修分支。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>该问题导致设备无法继续进入后续运输、装舰和值班阶段，是本次流程未按预期推进的直接原因。</span></p>
+
+<h3><span lang=EN-US>5.2 </span>维修过程未形成闭环</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>维修节点仅配置了持续时间和返回路径，没有显式清除设备当前故障标记，也没有显式增加维修计数器。维修结束后设备仍处于故障状态，返回测试节点后再次触发维修流程。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>因此，本次实验虽然记录了大量维修开始事件，但没有维修完成记录，且</span><span
+lang=EN-US> 52 </span><span style='font-family:宋体'>台设备均被判定为维修中。</span></p>
+
+<h3><span lang=EN-US>5.3 </span>指标解释需区分统计口径</h3>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次实验中的</span><span lang=EN-US>
+Overall reliability</span><span style='font-family:宋体'>、</span><span
+lang=EN-US>Readiness </span><span style='font-family:宋体'>和</span><span
+lang=EN-US> End availability </span><span style='font-family:宋体'>分别反映不同维度：</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>Overall reliability</span><span
+style='font-family:宋体'>：仿真期间从未故障的设备比例；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>Readiness</span><span style='font-family:宋体'>：整个仿真期间的时间可用性；</span></p>
+
+<p class=MsoNormal style='margin-left:21.0pt;text-indent:-21.0pt'><span
+lang=EN-US style='font-family:Wingdings'>l<span style='font:7.0pt "Times New Roman"'>&nbsp;
+</span></span><span lang=EN-US>End availability</span><span style='font-family:
+宋体'>：仿真结束时刻的设备状态快照。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>维修统计也存在不同口径：维修开始事件数与维修计数器不能混为一谈。报告引用维修数据时，应同时说明指标定义及其来源。</span></p>
+
+<h2><span lang=EN-US>6. </span>结论</h2>
+
+<p class=MsoNormal><span style='font-family:宋体'>本次实验共模拟</span><span lang=EN-US>
+100 </span><span style='font-family:宋体'>台设备、</span><span lang=EN-US>100 </span><span
+style='font-family:宋体'>天的运行过程，</span><span lang=EN-US>52 </span><span
+style='font-family:宋体'>台设备在贮存阶段发生故障，</span><span lang=EN-US>Overall reliability
+</span><span style='font-family:宋体'>为</span><span lang=EN-US> 0.48</span><span
+style='font-family:宋体'>，</span><span lang=EN-US>Readiness </span><span
+style='font-family:宋体'>为</span><span lang=EN-US> 0.5773</span><span
+style='font-family:宋体'>，仿真结束可用性为</span><span lang=EN-US> 0.48</span><span
+style='font-family:宋体'>。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>实验结果表明，当前流程未能进入装舰和值班阶段，主要原因是测试节点写入的检测字段与流程判断条件读取的字段不一致，导致运输后测试始终选择默认维修分支。同时，维修节点缺少故障恢复及维修计数闭环，导致维修完成数为</span><span
+lang=EN-US> 0</span><span style='font-family:宋体'>，并产生维修周期重叠。</span></p>
+
+<p class=MsoNormal><span style='font-family:宋体'>因此，本次实验结果首先反映了当前流程分支与维修闭环配置下的运行表现，不能直接视为完整装备保障流程的可靠性评价结果。后续应优先核实检测字段映射和维修恢复语义，再在明确授权后开展新的仿真验证。</span></p>
+
+</div>
+
+</body>
+
+</html>

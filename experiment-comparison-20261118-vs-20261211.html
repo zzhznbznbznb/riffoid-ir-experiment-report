@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>综合航空保障仿真实验对比报告（2026-11-18 vs 2026-12-11）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
+    .header .sub { color: #cbd5e1; font-size: 13.5px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 16px 0;
+      font-size: 17px;
+      font-weight: 700;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    tr.highlight { background: var(--primary-light); font-weight: 600; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: Consolas, Monaco, monospace;
+    }
+    .badge-ok { background: var(--success-bg); color: var(--success); padding: 2px 8px; font-size: 12px; border-radius: 6px; font-weight: 600; }
+    .badge-warn { background: var(--warn-bg); color: var(--warn); padding: 2px 8px; font-size: 12px; border-radius: 6px; font-weight: 600; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    .box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; font-size: 13.5px; }
+    .box ul { margin: 6px 0 0 0; padding-left: 18px; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>综合航空保障仿真实验对比报告</h1>
+      <div class="sub">
+        早期基线实验（2026-11-18：168h 单机波次） &nbsp;vs&nbsp; 本次正式实验（2026-12-11：30 天双机编队波次）
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. 核心维度对比总览</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>对比维度</th>
+            <th>2026-11-18 实验 A（主模型）</th>
+            <th>2026-11-18 实验 B（×300 压力模型）</th>
+            <th>2026-12-11 正式实验（本次）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Run ID</strong></td>
+            <td><code>run-7730c839</code></td>
+            <td><code>run-071a0312</code></td>
+            <td><code>run-962ebb00</code></td>
+          </tr>
+          <tr>
+            <td><strong>仿真窗口</strong></td>
+            <td>168 小时（10,080 分钟）</td>
+            <td>168 小时（10,080 分钟）</td>
+            <td><strong>720 小时 / 30 天（43,200 分钟）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>随机种子</strong></td>
+            <td><code>20251118</code></td>
+            <td><code>20251118</code></td>
+            <td><code>20250601</code></td>
+          </tr>
+          <tr>
+            <td><strong>机队与基地</strong></td>
+            <td>8 架（BASE-01: 5, BASE-02: 3）</td>
+            <td>8 架（BASE-01: 5, BASE-02: 3）</td>
+            <td>6 架（BASE-FWD: 4 F35, BASE-MAIN: 2 F35B）</td>
+          </tr>
+          <tr>
+            <td><strong>编队与波次规模</strong></td>
+            <td>单机任务（4 波，共 10 架次）</td>
+            <td>单机任务（4 波，共 10 架次）</td>
+            <td><strong>双机编队（90 波，共 180 架次）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>故障率设置</strong></td>
+            <td>真实极低故障率（合计 0.000363/h）</td>
+            <td>×300 压力放大（合计 0.109/h）</td>
+            <td>真实业务故障率（0.01~0.05/FH）</td>
+          </tr>
+          <tr>
+            <td><strong>计划 / 出动 / 完成</strong></td>
+            <td>10 / 10 / 10（延误 10 次）</td>
+            <td>10 / 10 / 10（延误 10 次）</td>
+            <td><strong>180 / 180 / 140（0 延误 / 0 取消）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>成功波次</strong></td>
+            <td>10 / 10</td>
+            <td>10 / 10</td>
+            <td><strong>90 / 90（100% 达标）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>LRU 故障 / 维修闭环</strong></td>
+            <td>0 / 0</td>
+            <td>5 / 5（MTTR 432 min）</td>
+            <td><strong>43 / 43（100% 闭环修复）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>空中整机失效</strong></td>
+            <td>0</td>
+            <td>0（均由冗余兜底）</td>
+            <td><strong>7 次</strong>（30 分钟内返场，同波另一架继续完成）</td>
+          </tr>
+          <tr>
+            <td><strong>观测事件总数</strong></td>
+            <td>201 条</td>
+            <td>231 条</td>
+            <td><strong>2,276 条</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>2. 关键能力演进与突破</h2>
+      <div class="grid-2">
+        <div class="box">
+          <strong>✅ 本次已实现的突破（相比 2026-11-18）</strong>
+          <ul>
+            <li><strong>仿真窗口扩展：</strong>从 168 小时限制突破至 30 天（720 小时 / 43,200 分钟，支持最高 1032 小时）。</li>
+            <li><strong>多机编队波次：</strong>从仅支持单机任务升级为支持双机/多机编队（标准 2 架、最低 1 架），并验证了单机失效后同波另一架继续完成任务的容错机制。</li>
+            <li><strong>真实故障与闭环规模：</strong>无需 ×300 压力放大，在 30 天高强度出动下自然观测到 43 次 LRU 故障与 7 次整机失效，全部完成修理闭环。</li>
+            <li><strong>Schema 与校验放开：</strong><code>sim_engine_compiler</code> 与 <code>riffoid-ir-plugin</code> 已放开多机波次、<code>lognormal</code> 分布、<code>calendar_hour</code> 时钟及 <code>dispatch_policy</code>（轮换派机）等接口。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>⚠️ 仍存在的共性边界（两次实验均未覆盖）</strong>
+          <ul>
+            <li><strong>派机均衡性：</strong>两次实验默认均按“序号最小可用机”派机，导致部分飞机未出动（新运行时已新增 <code>round-robin</code> 选项，待模型启用）。</li>
+            <li><strong>高阶可靠性语义：</strong>日历小时威布尔（<code>FM-AV-CAL</code>）、冷备（<code>ACPA</code>）、切换时间（<code>TSWOV</code>）、无故障发现（<code>NFFF</code>）尚未在运行时生效。</li>
+            <li><strong>后勤与供应链：</strong>备件库存扣减、跨站运输（<code>supply_routes</code>）、<code>PM-100FH</code> 周期触发及班次（<code>SHIFT-12H</code>）等仍待在 Browser Runtime 中补齐执行语义。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+        <div class="card">
+      <h2>3. 支撑本次突破的代码改动明细（Compiler &amp; Plugin）</h2>
+      <div class="grid-2">
+        <div class="box">
+          <strong>1) <code>sim_engine_compiler</code>（编译器与 Schema 扩展）</strong>
+          <ul>
+            <li><strong><code>validation.py</code>：</strong>放行 <code>lognormal</code>（对数正态）分布类型，以及 <code>calendar_hour</code> / <code>calendar</code> 故障时钟（<code>timeBasis</code>）。</li>
+            <li><strong><code>lowering.py</code>：</strong>在 <code>_failure_distribution_rate</code> 中新增 <code>lognormal</code> / <code>对数正态</code> 分布的等效故障率计算（基于 <code>exp(μ + σ²/2)</code> 或 <code>mean</code>）。</li>
+            <li><strong><code>test_work_input_validation.py</code>：</strong>更新非法 <code>timeBasis</code> 测试用例；<code>pytest</code> 验证 <strong>11 passed</strong>。</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>2) <code>riffoid-ir-plugin-main</code>（插件与浏览器运行时扩展）</strong>
+          <ul>
+            <li><strong><code>browser/runtime.js</code>：</strong>
+              <ul>
+                <li>放开 <code>required_aircraft &gt;= 1</code> 限制，在 <code>mission_dispatch()</code> 中实现多机编队联合选机与派机；</li>
+                <li>新增可选派机策略 <code>dispatch_policy</code>（<code>default</code> / <code>round-robin</code> / <code>min-flight-hours</code>）；</li>
+                <li>放开 <code>preventive_cycles</code>、<code>supply_routes</code> 与 <code>resource_nodes[].inventory</code> 的校验拦截。</li>
+              </ul>
+            </li>
+            <li><strong><code>src/domain-pack.mjs</code> &amp; <code>tests/conformance.test.mjs</code>：</strong>同步更新能力声明（<code>aircraftPerMission: [1, 100]</code>）与一致性断言；核心运行时测试 <strong>14 passed</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      综合航空保障仿真实验对比报告 &nbsp;|&nbsp; 生成时间：2026-12-11
+    </div>
+  </div>
+</body>
+</html>
+

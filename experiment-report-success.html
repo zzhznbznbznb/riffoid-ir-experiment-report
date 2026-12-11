@@ -1,0 +1,313 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>航空保障双机波次仿真实验详细报告（run-962ebb00）</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .header h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 700; }
+    .header .sub { color: #cbd5e1; font-size: 13px; }
+    .header code { background: rgba(255,255,255,0.14); color: #f8fafc; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .kpi .value { font-size: 26px; font-weight: 700; color: var(--text); }
+    .kpi .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      margin: 0 0 16px 0;
+      font-size: 17px;
+      font-weight: 700;
+      border-left: 4px solid var(--primary);
+      padding-left: 10px;
+    }
+    .card h3 { margin: 18px 0 8px 0; font-size: 14.5px; color: #334155; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+    }
+    .box ul { margin: 6px 0 0 0; padding-left: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; color: var(--muted); font-weight: 600; font-size: 12.5px; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: Consolas, Monaco, monospace;
+    }
+    .bar-row { margin-bottom: 12px; }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .bar-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    .alert {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      padding: 14px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+    }
+    .alert ul { margin: 8px 0 0 0; padding-left: 20px; }
+    .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>航空保障双机波次仿真实验详细报告</h1>
+        <div class="sub">
+          Run ID: <code>run-962ebb00-e0e2-4510-98e3-f50da3a2bf6b</code> &nbsp;|&nbsp;
+          执行器: <code>aircraft-support-browser/0.5.0</code> &nbsp;|&nbsp;
+          随机种子: <code>20250601</code> &nbsp;|&nbsp;
+          仿真周期: 30 天（43,200 分钟）
+        </div>
+      </div>
+      <span class="badge">SUCCEEDED（正式成功）</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">计划 / 出动架次</div>
+        <div class="value">180 / 180</div>
+        <div class="note">100% 出动，0 取消 / 0 延误</div>
+      </div>
+      <div class="kpi">
+        <div class="label">成功波次</div>
+        <div class="value">90 / 90</div>
+        <div class="note">每日 3 波 × 30 天（标准 2 架，最低 1 架）</div>
+      </div>
+      <div class="kpi">
+        <div class="label">完成架次</div>
+        <div class="value">140</div>
+        <div class="note">共记录 2,276 条观测事件</div>
+      </div>
+      <div class="kpi">
+        <div class="label">LRU 故障 / 修理闭环</div>
+        <div class="value">43 / 43</div>
+        <div class="note">空中整机失效 7 次，均 30 分钟内返场</div>
+      </div>
+    </div>
+
+    <!-- 1. 建模需求与任务剖面 -->
+    <div class="card">
+      <h2>1. 需求背景与任务剖面设置</h2>
+      <p style="font-size: 13.5px; color: var(--muted); margin-top: 0;">
+        本实验基于《航空保障仿真建模需求（全集压测实例）》，在 PI Web 中完成 Business IR 抽取、Compiler 编译为 Core IR / Execution Plan，并在扩展后的浏览器运行时中完成 30 天闭环仿真。
+      </p>
+      <div class="grid-2">
+        <div class="box">
+          <strong>总体仿真参数</strong>
+          <ul>
+            <li><strong>仿真时长：</strong>30 天（<code>43,200</code> 分钟），终止条件为 <code>stop.duration</code></li>
+            <li><strong>随机种子：</strong><code>20250601</code></li>
+            <li><strong>计量基准（OPID）：</strong>飞行小时（<code>FH</code>）、日历小时（<code>CH</code>）、起降循环（<code>FC</code>）</li>
+          </ul>
+        </div>
+        <div class="box">
+          <strong>任务与波次计划（<code>PATROL-2SHIP</code> / <code>WAVE-DAILY</code>）</strong>
+          <ul>
+            <li><strong>编队规模：</strong>标准 <code>2</code> 架，最低 <code>1</code> 架（主用 <code>F35</code>，备选 <code>F35B</code>）</li>
+            <li><strong>波次时刻：</strong>每日 <code>08:00</code>（480m）、<code>12:00</code>（720m）、<code>16:00</code>（960m）</li>
+            <li><strong>任务时长与判定：</strong>均值 <code>120</code> 分钟，预告提前量 <code>30</code> 分钟，成功判定点 <code>0.8</code></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 机队资产与装用树 -->
+    <div class="card">
+      <h2>2. 机队资产、装用树与可靠性结构</h2>
+      <h3>2.1 部署机队（共 6 架，初始全部 available）</h3>
+      <table>
+        <thead>
+          <tr><th>机尾号</th><th>机型</th><th>部署基地</th><th>初始已用寿命</th><th>本轮出动情况（默认派机策略）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>F35-01</code></td><td><code>F35</code></td><td><code>BASE-FWD</code></td><td>120 FH / 15 天 / 80 FC</td><td>承担主要出动（与 <code>F35-02</code> 合计 180 架次）</td></tr>
+          <tr><td><code>F35-02</code></td><td><code>F35</code></td><td><code>BASE-FWD</code></td><td>120 FH / 15 天 / 80 FC</td><td>承担主要出动（与 <code>F35-01</code> 合计 180 架次）</td></tr>
+          <tr><td><code>F35-03</code>, <code>F35-04</code></td><td><code>F35</code></td><td><code>BASE-FWD</code></td><td>120 FH / 15 天 / 80 FC</td><td>未出动（前两架在下一波前已归场）</td></tr>
+          <tr><td><code>F35B-01</code>, <code>F35B-02</code></td><td><code>F35B</code></td><td><code>BASE-MAIN</code></td><td>120 FH / 15 天 / 80 FC</td><td>未出动（备选机型）</td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 装用树与可靠性框图（三组之间为串联）</h3>
+      <table>
+        <thead>
+          <tr><th>组件组</th><th>父节点</th><th>装用量 / 冗余</th><th>故障率（/飞行小时）</th><th>纠正维修活动</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>avionics-core</code></td>
+            <td>无</td>
+            <td>1（串联）</td>
+            <td><code>0.015</code>（指数分布）</td>
+            <td><code>CM-AVIONICS(1)</code>，60 分钟，<code>P-CREW×2</code>、<code>E-GSE×1</code></td>
+          </tr>
+          <tr>
+            <td><code>radar-lru</code></td>
+            <td>无</td>
+            <td>2（<code>radar-a</code>, <code>radar-b</code>，<strong>2 取 1</strong>）</td>
+            <td><code>0.05</code> / 实例（指数分布）</td>
+            <td><code>CM-RADAR(2)</code>，45 分钟，<code>P-CREW×1</code>、<code>E-GSE×1</code></td>
+          </tr>
+          <tr>
+            <td><code>actuator-lru</code></td>
+            <td><code>avionics-core</code></td>
+            <td>2（<code>act-1</code>, <code>act-2</code>，<strong>2 取 1</strong>）</td>
+            <td><code>0.01</code> / 实例（指数分布）</td>
+            <td>复用 <code>CM-AVIONICS(1)</code>，60 分钟，<code>P-CREW×2</code>、<code>E-GSE×1</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 3. 故障分布与事件流分析 -->
+    <div class="card">
+      <h2>3. 30 天运行结果：事件流与故障分析</h2>
+      <p style="font-size: 13.5px; margin-top: 0;">
+        本次仿真完整执行至 <code>t = 43,200</code> 分钟，共产生 <strong>2,276 条</strong>观测事件：
+        <code>mission_launched</code> 90 次（每次 2 架）、<code>preflight_created</code> 90 次（<code>created=2</code>）、
+        <code>component_failed</code> 43 次、<code>repair_completed</code> 43 次、<code>aircraft_failed</code> 7 次、
+        <code>mission_returned_with_component_failure</code> 33 次。
+      </p>
+
+      <div class="bar-row">
+        <div class="bar-label"><span><code>radar-lru</code>（2 取 1，0.05/FH）</span><strong>33 次（76.7%）</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 76.7%;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span><code>actuator-lru</code>（2 取 1，0.01/FH）</span><strong>6 次（14.0%）</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 14.0%; background: #0ea5e9;"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span><code>avionics-core</code>（串联，0.015/FH）</span><strong>4 次（9.3%）</strong></div>
+        <div class="bar-track"><div class="bar-fill" style="width: 9.3%; background: #f59e0b;"></div></div>
+      </div>
+
+      <h3>3.1 7 次空中整机失效（<code>aircraft_failed</code>）逐条明细</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>序号</th>
+            <th>事件序号</th>
+            <th>发生时间（分钟）</th>
+            <th>机尾号</th>
+            <th>触发组件 / 实例</th>
+            <th>失效原因</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><code>#263</code></td><td><code>t = 5,103</code>（第 4 天）</td><td><code>F35-02</code></td><td><code>radar-lru</code> / <code>radar-a</code></td><td>2 取 1 冗余耗尽，触发整机失效</td></tr>
+          <tr><td>2</td><td><code>#323</code></td><td><code>t = 6,329</code>（第 5 天）</td><td><code>F35-02</code></td><td><code>avionics-core</code> / <code>avionics-core-1</code></td><td>串联根节点单实例失效</td></tr>
+          <tr><td>3</td><td><code>#707</code></td><td><code>t = 13,503</code>（第 10 天）</td><td><code>F35-02</code></td><td><code>avionics-core</code> / <code>avionics-core-1</code></td><td>串联根节点单实例失效</td></tr>
+          <tr><td>4</td><td><code>#928</code></td><td><code>t = 17,850</code>（第 13 天）</td><td><code>F35-01</code></td><td><code>radar-lru</code> / <code>radar-b</code></td><td>2 取 1 冗余耗尽，触发整机失效</td></tr>
+          <tr><td>5</td><td><code>#1013</code></td><td><code>t = 19,294</code>（第 14 天）</td><td><code>F35-02</code></td><td><code>avionics-core</code> / <code>avionics-core-1</code></td><td>串联根节点单实例失效</td></tr>
+          <tr><td>6</td><td><code>#1257</code></td><td><code>t = 23,538</code>（第 17 天）</td><td><code>F35-01</code></td><td><code>avionics-core</code> / <code>avionics-core-1</code></td><td>串联根节点单实例失效</td></tr>
+          <tr><td>7</td><td><code>#1345</code></td><td><code>t = 25,031</code>（第 18 天）</td><td><code>F35-02</code></td><td><code>radar-lru</code> / <code>radar-a</code></td><td>2 取 1 冗余耗尽，触发整机失效</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 10px;">
+        <strong>影响评估：</strong>上述 7 次失效均通过 <code>failure.tree-root-propagation</code> 传播至整机，飞机均在 30 分钟内返场修理；由于采用双机编队（标准 2 架、最低 1 架），同波另一架飞机继续执行任务至完成，因此 90 个波次全部达到成功判定点（<code>successful_mission_waves = 90</code>）。
+      </p>
+    </div>
+
+    <!-- 4. 产物追溯与能力边界 -->
+    <div class="card">
+      <h2>4. 产物追溯与能力边界</h2>
+      <table>
+        <thead>
+          <tr><th>层级 / 产物</th><th>文件路径与指纹</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Business IR</td><td><code>pi-web-test/model/business-ir.draft.json</code>（指纹 <code>20cd2ba4…93725</code>）</td></tr>
+          <tr><td>Core IR / Execution Plan</td><td><code>pi-web-test/.riffoid-ir/artifacts/9df14204…/browser.json</code>（Plan <code>bdf5fa48…5fd59</code>）</td></tr>
+          <tr><td>Bundle 打包</td><td><code>pi-web-test/.riffoid-ir/bundles/efd9066f…/model.simpack</code></td></tr>
+          <tr><td>Run 运行记录</td><td><code>pi-web-test/.riffoid-ir/runs/run-962ebb00-e0e2-4510-98e3-f50da3a2bf6b/record.json</code></td></tr>
+        </tbody>
+      </table>
+      <div class="alert" style="margin-top: 16px;">
+        <strong>业务假设与能力边界说明：</strong>
+        <ul>
+          <li><strong>补充业务假设：</strong>因原始需求未定义 <code>actuator-lru</code> 修理活动，本次实验采用复用 <code>CM-AVIONICS</code>（60 分钟、<code>P-CREW×2</code>、<code>E-GSE×1</code>）。</li>
+          <li><strong>默认派机策略：</strong>未启用机尾轮换，默认按序号最小可用机派机（180 次出动主要由 <code>F35-01</code> / <code>F35-02</code> 承担）。</li>
+          <li><strong>未生效高阶语义：</strong>日历小时威布尔（<code>FM-AV-CAL</code>）、对数正态工期、切换时间（<code>TSWOV</code>）、冷备（<code>ACPA</code>）、无故障发现（<code>NFFF</code>）、阶段限时、跨站转运、备件库存扣减与 <code>PM-100FH</code> 触发等尚未在运行时生效。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      航空保障双机波次仿真实验详细报告 &nbsp;|&nbsp; 生成时间：2026-12-11 &nbsp;|&nbsp; 数据来源：<code>run-962ebb00-e0e2-4510-98e3-f50da3a2bf6b</code>
+    </div>
+  </div>
+</body>
+</html>
+
